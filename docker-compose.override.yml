@@ -1,0 +1,46 @@
+﻿services:
+  superset:
+    build: null
+    image: apache/superset:latest
+    environment:
+      - DEV_MODE=false
+    user: "superset"
+    volumes:
+      - superset_home:/app/superset_home
+      - ./superset_config.py:/app/pythonpath/superset_config.py
+
+  superset-worker:
+    build: null
+    image: apache/superset:latest
+    environment:
+      - DEV_MODE=false
+    user: "superset"
+    volumes:
+      - superset_home:/app/superset_home
+      - ./superset_config.py:/app/pythonpath/superset_config.py
+
+  superset-worker-beat:
+    build: null
+    image: apache/superset:latest
+    environment:
+      - DEV_MODE=false
+    user: "superset"
+    volumes:
+      - superset_home:/app/superset_home
+      - ./superset_config.py:/app/pythonpath/superset_config.py
+
+  superset-init:
+    build: null
+    image: apache/superset:latest
+    environment:
+      - DEV_MODE=false
+    user: "superset"
+    volumes:
+      - superset_home:/app/superset_home
+      - ./superset_config.py:/app/pythonpath/superset_config.py
+
+  # 개발 전용 서비스는 당장 비활성
+  superset-node:
+    profiles: ["disabled"]
+  superset-websocket:
+    profiles: ["disabled"]

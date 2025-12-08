@@ -1,0 +1,36 @@
+-- ============================================
+-- T_ADMISSION_STATS 업데이트 스크립트
+-- 매일 또는 매주 실행
+-- ============================================
+
+USE inudb;
+
+-- 방법 1: 전체 재생성 (가장 안전)
+TRUNCATE TABLE T_ADMISSION_STATS;
+
+INSERT INTO T_ADMISSION_STATS
+SELECT 
+  ENTR_YY,
+  HG_NM,
+  EXAM_CLSF_GBN_NM,
+  COUNT(PERS_NO) AS STUDENT_COUNT,
+  MAX(PERS_NO) AS LAST_UPDATED
+FROM V_STUDENT
+WHERE ENTR_YY >= 2010
+  AND HG_NM IS NOT NULL
+  AND EXAM_CLSF_GBN_NM IS NOT NULL
+GROUP BY ENTR_YY, HG_NM, EXAM_CLSF_GBN_NM;
+
+-- 방법 2: 최근 연도만 업데이트 (빠름)
+-- DELETE FROM T_ADMISSION_STATS 
+-- WHERE ENTR_YY >= YEAR(CURDATE()) - 1;
+-- 
+-- INSERT INTO T_ADMISSION_STATS
+-- SELECT ...
+-- WHERE ENTR_YY >= YEAR(CURDATE()) - 1;
+
+SELECT CONCAT('Updated: ', COUNT(*), ' rows') AS status
+FROM T_ADMISSION_STATS;
+
+
+
